@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ author.username }} — Dance Studio{% endblock %}
+
+{% block content %}
+<section class="ds-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="ds-contact-card text-center">
+          <div class="ds-profile-avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <h2 class="mb-1">{{ author.get_full_name|default:author.username }}</h2>
+          <p class="text-secondary mb-1">@{{ author.username }}</p>
+          {% if author.email %}
+          <p class="text-secondary mb-3" style="font-size:.9rem">
+            <i class="bi bi-envelope me-1" style="color:#7c3aed"></i>{{ author.email }}
+          </p>
+          {% endif %}
+
+          {% if user.is_authenticated and user != author %}
+            <form method="post" action="{% url 'toggle_subscription' author.id %}">
+              {% csrf_token %}
+              {% if is_subscribed %}
+                <button type="submit" class="ds-btn-unsubscribe btn">
+                  <i class="bi bi-bell-slash me-2"></i>Відписатись
+                </button>
+              {% else %}
+                <button type="submit" class="ds-btn-subscribe btn">
+                  <i class="bi bi-bell me-2"></i>Підписатись
+                </button>
+              {% endif %}
+            </form>
+          {% elif not user.is_authenticated %}
+            <a href="{% url 'login' %}" class="ds-btn-primary btn px-4">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Увійдіть, щоб підписатись
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

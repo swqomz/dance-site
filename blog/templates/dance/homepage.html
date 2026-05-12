@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Головна — Dance Studio{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="ds-hero">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="ds-trainer-badge mb-3"><i class="bi bi-fire me-1"></i>Танцювальна студія №1</div>
+        <h1 class="ds-hero-title mb-4">
+          Відкрий силу<br><span>танцю в собі</span>
+        </h1>
+        <p class="text-secondary fs-5 mb-4">Приєднуйтесь до наших занять і відкрийте новий світ руху, музики та самовираження.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{% url 'trainers_page' %}" class="ds-btn-primary btn px-4"><i class="bi bi-people me-2"></i>Наші тренери</a>
+          <a href="{% url 'signup' %}" class="btn btn-outline-light px-4"><i class="bi bi-person-plus me-2"></i>Приєднатись</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNERS -->
+{% if banners %}
+<section class="ds-section" style="padding-top:50px">
+  <div class="container">
+    <h2 class="ds-section-title text-center">Актуальні <span>новини</span></h2>
+    <div class="ds-divider"></div>
+    <div id="bannersCarousel" class="carousel slide ds-carousel" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        {% for b in banners %}
+        <button type="button" data-bs-target="#bannersCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active"{% endif %}></button>
+        {% endfor %}
+      </div>
+      <div class="carousel-inner">
+        {% for b in banners %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          {% if b.cover %}
+            <img src="{{ b.cover.url }}" class="ds-carousel-img d-block" alt="{{ b.title }}">
+          {% else %}
+            <div class="ds-carousel-placeholder"><i class="bi bi-image"></i></div>
+          {% endif %}
+          <div class="carousel-caption d-none d-md-block">
+            <h5 class="fw-bold">{{ b.title }}</h5>
+            <p>{{ b.content|truncatewords:15 }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#bannersCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#bannersCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- POSTS -->
+<section class="ds-section">
+  <div class="container">
+    <h2 class="ds-section-title text-center">Останні <span>пости</span></h2>
+    <div class="ds-divider"></div>
+    {% if posts %}
+    <div class="row gy-4">
+      {% for post in posts %}
+      <div class="col-md-6 col-lg-4">
+        <div class="ds-card">
+          {% if post.cover %}
+            <img src="{{ post.cover.url }}" alt="{{ post.title }}">
+          {% else %}
+            <div class="ds-card-placeholder"><i class="bi bi-camera-reels"></i></div>
+          {% endif %}
+          <div class="ds-card-body">
+            <p class="ds-trainer-badge mb-2"><i class="bi bi-person me-1"></i>{{ post.author.username }}</p>
+            <h3 class="ds-card-title">{{ post.title }}</h3>
+            <p class="ds-card-text">{{ post.content|truncatewords:25 }}</p>
+            <p class="ds-card-date"><i class="bi bi-clock me-1"></i>{{ post.created_at|date:"d.m.Y" }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center text-secondary py-5">
+      <i class="bi bi-journal-x fs-1 d-block mb-3 opacity-50"></i>
+      <p>Постів ще немає. Будьте першим!</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Тренери — Dance Studio{% endblock %}
+
+{% block content %}
+<section class="ds-section">
+  <div class="container">
+    <h2 class="ds-section-title text-center">Наші <span>тренери</span></h2>
+    <p class="text-center text-secondary mb-2">Професіонали, які надихають вас кожен день</p>
+    <div class="ds-divider"></div>
+
+    {% if trainers %}
+    <div class="row gy-4">
+      {% for trainer in trainers %}
+      <div class="col-md-6 col-lg-4">
+        <div class="ds-card">
+          {% if trainer.photo %}
+            <img class="ds-trainer-avatar" src="{{ trainer.photo.url }}" alt="{{ trainer.name }}">
+          {% else %}
+            <div class="ds-trainer-avatar-placeholder"><i class="bi bi-person-circle"></i></div>
+          {% endif %}
+          <div class="ds-card-body">
+            <span class="ds-trainer-badge">Тренер</span>
+            <h3 class="ds-card-title mt-1">{{ trainer.name }}</h3>
+            {% if trainer.phone_number %}
+            <p class="ds-card-text mb-1"><i class="bi bi-telephone me-2 text-warning"></i>{{ trainer.phone_number }}</p>
+            {% endif %}
+            <p class="ds-card-text"><i class="bi bi-star me-2 text-warning"></i>{{ trainer.experience }}</p>
+            {% if trainer.hobbies %}
+            <p class="ds-card-text"><i class="bi bi-heart me-2 text-warning"></i>{{ trainer.hobbies }}</p>
+            {% endif %}
+            {% if trainer.motto %}
+            <blockquote class="ds-motto">"{{ trainer.motto }}"</blockquote>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center text-secondary py-5">
+      <i class="bi bi-people fs-1 d-block mb-3 opacity-50"></i>
+      <p>Тренери ще не додані.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

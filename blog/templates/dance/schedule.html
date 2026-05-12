@@ -1,0 +1,50 @@
+{# dance/templates/dance/schedule.html #}
+{% extends "base.html" %}
+
+{% block title %}Розклад — Dance Studio{% endblock %}
+
+{% block content %}
+<section class="ds-section">
+    <div class="container">
+
+        <h2 class="ds-section-title text-center">
+            Наш <span>розклад</span>
+        </h2>
+
+        <p class="text-center text-secondary mb-4">
+            Обирайте тренування та приєднуйтесь до занять
+        </p>
+
+        {% if schedules_by_day %}
+            {% for day, lessons in schedules_by_day %}
+                <h3 class="day-title">{{ lessons.0.get_day_of_week_display }}</h3>
+                <div class="row gy-4 mb-4">
+                    {% for lesson in lessons %}
+                        <div class="col-md-6 col-lg-4">
+                            <div class="ds-card">
+                                <div class="ds-card-body">
+                                    <h3 class="ds-card-title">{{ lesson.training_type }}</h3>
+                                    <p class="ds-card-text">
+                                        <i class="bi bi-person me-2 text-warning"></i>
+                                        {{ lesson.trainer }}
+                                    </p>
+                                    <p class="ds-card-text">
+                                        <i class="bi bi-clock me-2 text-warning"></i>
+                                        {{ lesson.start_time|time:"H:i" }} – {{ lesson.end_time|time:"H:i" }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center text-secondary py-5">
+                <i class="bi bi-calendar fs-1 d-block mb-3 opacity-50"></i>
+                <p>Розклад тренувань ще не додано.</p>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

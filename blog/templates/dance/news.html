@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Новини — Dance Studio{% endblock %}
+
+{% block content %}
+<section class="ds-section">
+  <div class="container">
+    <h2 class="ds-section-title text-center">Останні <span>новини</span></h2>
+    <p class="text-center text-secondary mb-2">Слідкуйте за подіями нашої студії</p>
+    <div class="ds-divider"></div>
+
+    {% if news %}
+    <div class="row gy-4">
+      {% for item in news %}
+      <div class="col-md-6 col-lg-4">
+        <div class="ds-card">
+          {% if item.cover %}
+            <img src="{{ item.cover.url }}" alt="{{ item.title }}">
+          {% else %}
+            <div class="ds-card-placeholder"><i class="bi bi-newspaper"></i></div>
+          {% endif %}
+          <div class="ds-card-body">
+            {% if item.is_featured %}
+            <span class="ds-trainer-badge mb-2"><i class="bi bi-star me-1"></i>Топ новина</span>
+            {% endif %}
+            <h3 class="ds-card-title">{{ item.title }}</h3>
+            <p class="ds-card-text">{{ item.content|truncatewords:30 }}</p>
+            <p class="ds-card-date"><i class="bi bi-calendar3 me-1"></i>{{ item.created_at|date:"d.m.Y" }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center text-secondary py-5">
+      <i class="bi bi-newspaper fs-1 d-block mb-3 opacity-50"></i>
+      <p>Новин ще немає.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
